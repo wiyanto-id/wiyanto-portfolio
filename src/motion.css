@@ -7,12 +7,25 @@
   .text-link,
   .card-link,
   .nav-links a,
+  .nav-links a::after,
   .footer-links a,
-  .filter-button {
+  .footer-links a::after,
+  .filter-button,
+  .action-icon,
+  .menu-toggle,
+  .menu-toggle span,
+  .project-card,
+  .project-card h3,
+  .project-visual,
+  .modal-close {
     transition: none;
   }
 
-  .button:hover {
+  .button:hover,
+  .nav-links a:hover,
+  .footer-links a:hover,
+  .menu-toggle:hover,
+  .modal-close:hover {
     transform: none;
   }
 }

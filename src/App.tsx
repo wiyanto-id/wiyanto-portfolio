@@ -302,8 +302,8 @@ function App() {
               <h1 data-animate="hero-headline">Heritage meets <em data-animate="hero-emphasis">technology.</em></h1>
               <p className="hero-intro" data-animate="hero-intro">A thoughtful digital home for work, ideas, and the principles that shape them.</p>
               <div className="hero-actions" data-animate="hero-actions">
-                <a className="button button-primary" href="#projects">View projects <span aria-hidden="true">↗</span></a>
-                <a className="button button-text-light" href="#about">About me <span aria-hidden="true">↓</span></a>
+                <a className="button button-primary" href="#projects">View projects <span className="action-icon" aria-hidden="true">↗</span></a>
+                <a className="button button-text-light" href="#about">About me <span className="action-icon" aria-hidden="true">↓</span></a>
               </div>
               <div className="hero-note" data-animate="hero-note">
                 <span className="hero-note-line" aria-hidden="true" />
@@ -340,7 +340,7 @@ function App() {
                   <p>Placeholder for the ideas, principles, and questions that guide the work.</p>
                 </div>
               </div>
-              <a className="text-link" href="#expertise">Explore the approach <span aria-hidden="true">→</span></a>
+              <a className="text-link" href="#expertise">Explore the approach <span className="action-icon" aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>
@@ -392,7 +392,7 @@ function App() {
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
                     <button className="card-link" type="button" onClick={(event) => openProject(project, event)}>
-                      View project brief <span aria-hidden="true">↗</span>
+                      View project brief <span className="action-icon" aria-hidden="true">↗</span>
                     </button>
                   </div>
                 </m.article>
@@ -465,7 +465,7 @@ function App() {
               </div>
               <div className="contact-action">
                 <span>Ready when the details are.</span>
-                <a className="button button-primary" href="#home">Return to top <span aria-hidden="true">↑</span></a>
+                <a className="button button-primary" href="#home">Return to top <span className="action-icon" aria-hidden="true">↑</span></a>
               </div>
             </div>
           </div>
@@ -565,7 +565,7 @@ function App() {
                       rel={action.external ? 'noreferrer' : undefined}
                       download={action.download ? true : undefined}
                     >
-                      {action.label} <span aria-hidden="true">↗</span>
+                      {action.label} <span className="action-icon" aria-hidden="true">↗</span>
                     </a>
                   ))}
                 </div>
