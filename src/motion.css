@@ -17,7 +17,16 @@
   .project-card,
   .project-card h3,
   .project-visual,
-  .modal-close {
+  .modal-close,
+  .skill-card,
+  .skill-card h3,
+  .skill-card li,
+  .skill-card li::before,
+  .skill-number,
+  .timeline-entry,
+  .timeline-marker span,
+  .entry-label,
+  .timeline-copy h3 {
     transition: none;
   }
 
@@ -25,7 +34,10 @@
   .nav-links a:hover,
   .footer-links a:hover,
   .menu-toggle:hover,
-  .modal-close:hover {
+  .modal-close:hover,
+  .skill-card:hover .skill-number,
+  .skill-card li:hover,
+  .timeline-entry:hover .timeline-marker span {
     transform: none;
   }
 }
