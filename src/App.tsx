@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { useHomepageMotion } from './useHomepageMotion';
 
@@ -257,7 +257,8 @@ function App() {
   };
 
   return (
-    <div ref={appRef} className="site-shell">
+    <LazyMotion features={domAnimation}>
+      <div ref={appRef} className="site-shell">
       <header className="site-header" data-animate="site-header">
         <div className="container header-inner">
           <a className="wordmark" href="#home" aria-label="WIYANTO home" onClick={closeMenu}>
@@ -356,7 +357,7 @@ function App() {
 
             <div className="filter-row" aria-label="Project categories">
               {(['All', 'Technology', 'Creative', 'Research'] as ProjectCategory[]).map((category) => (
-                <motion.button
+                <m.button
                   key={category}
                   className={`filter-button ${activeCategory === category ? 'is-active' : ''}`}
                   type="button"
@@ -366,13 +367,13 @@ function App() {
                   transition={{ duration: 0.18, ease: 'easeOut' }}
                 >
                   {category}
-                </motion.button>
+                </m.button>
               ))}
             </div>
 
             <div className="project-grid" data-reveal-group>
               {visibleProjects.map((project) => (
-                <motion.article
+                <m.article
                   className="project-card"
                   key={project.id}
                   whileHover={prefersReducedMotion ? undefined : { y: -4 }}
@@ -394,7 +395,7 @@ function App() {
                       View project brief <span aria-hidden="true">↗</span>
                     </button>
                   </div>
-                </motion.article>
+                </m.article>
               ))}
             </div>
           </div>
@@ -493,7 +494,7 @@ function App() {
 
       <AnimatePresence>
         {selectedProject && (
-          <motion.div
+          <m.div
             className="modal-backdrop"
             role="presentation"
             onClick={closeProject}
@@ -502,7 +503,7 @@ function App() {
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: 'easeOut' }}
           >
-            <motion.div
+            <m.div
               ref={modalRef}
               className="project-modal"
               role="dialog"
@@ -571,11 +572,12 @@ function App() {
               )}
 
               <button className="button button-dark modal-close-action" type="button" onClick={closeProject}>Close brief</button>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </LazyMotion>
   );
 }
 
